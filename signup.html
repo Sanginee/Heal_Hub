@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HealHub - Sign Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="assets/responsive.css">
+  <style>
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#0f0c17,#0b0912);color:#fff}
+    .card{width:100%;max-width:420px;background:rgba(255,255,255,0.04);padding:20px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+    h1{margin-bottom:6px;font-size:1.25rem}
+    p.sub{color:#cfcbe0;margin-bottom:14px}
+    label{display:block;font-size:0.85rem;margin-top:8px}
+    input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;margin-top:6px}
+    .row{display:flex;gap:8px}
+    .muted{color:#bfb8d8;font-size:0.9rem}
+    .actions{margin-top:14px;display:flex;gap:8px}
+    .btn{flex:1;padding:10px 12px;border-radius:10px;border:0;background:linear-gradient(90deg,#6b4bff,#9c7bff);color:#fff;font-weight:700;cursor:pointer}
+    a.link{color:#9c7bff;text-decoration:none;margin-left:6px}
+    .note{font-size:0.85rem;margin-top:10px;color:#cfcbe0}
+    .error{color:#ffb4b4;font-size:0.9rem;margin-top:8px}
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <h1>Create your account</h1>
+    <p class="sub">Sign up to personalize HealHub. Demo only — data stored in browser.</p>
+
+    <form id="signupForm">
+      <label for="name">Full name</label>
+      <input id="name" name="name" autocomplete="name" required />
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required />
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" required />
+
+      <label for="confirm">Confirm password</label>
+      <input id="confirm" name="confirm" type="password" autocomplete="new-password" required />
+
+      <div id="err" class="error" aria-live="polite" role="status" style="display:none"></div>
+
+      <div class="actions">
+        <button type="submit" class="btn">Sign Up</button>
+      </div>
+    </form>
+
+    <p class="note">Already have an account? <a class="link" href="login.html">Log in</a></p>
+  </main>
+
+  <script>
+   
+    function toast(text){
+      const el = document.createElement('div');
+      el.textContent = text;
+      Object.assign(el.style,{position:'fixed',left:'50%',transform:'translateX(-50%)',bottom:'90px',padding:'10px 14px',background:'linear-gradient(90deg,#6b4bff,#9c7bff)',color:'#fff',borderRadius:'10px',zIndex:9999});
+      document.body.appendChild(el);
+      setTimeout(()=> el.style.opacity='0',1200);
+      setTimeout(()=> el.remove(),1500);
+    }
+
+    function load(key, fallback){ try{ const v = localStorage.getItem(key); return v? JSON.parse(v): fallback; }catch(e){return fallback;} }
+    function save(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+
+    document.getElementById('signupForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm').value;
+      const err = document.getElementById('err');
+      err.style.display='none';
+
+      if(!name || !email || !password){ err.textContent='Please fill all fields.'; err.style.display='block'; return; }
+      if(password.length < 6){ err.textContent='Password must be at least 6 characters.'; err.style.display='block'; return; }
+      if(password !== confirm){ err.textContent='Passwords do not match.'; err.style.display='block'; return; }
+
+      const users = load('hh_users', []);
+      if(users.find(u=> u.email === email)){ err.textContent='Email already registered.'; err.style.display='block'; return; }
+
+      users.push({name, email, password});
+      save('hh_users', users);
+      // auto-login demo: set session and redirect to next if present
+      try{ localStorage.setItem('hh_session', JSON.stringify({email, name})); }catch(e){}
+      toast('Account created — signed in');
+      setTimeout(()=>{
+        try{
+          const next = localStorage.getItem('hh_next');
+          if(next){ localStorage.removeItem('hh_next'); location.href = next; }
+          else location.href = 'home.html';
+        }catch(e){ location.href = 'home.html'; }
+      }, 900);
+    });
+  </script>
+
+</body>
+</html>

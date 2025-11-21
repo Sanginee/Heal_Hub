@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HealHub - Mindful Space</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8A2BE2",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#131022",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <link rel="stylesheet" href="assets/responsive.css">
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative mx-auto flex h-auto min-h-screen w-full max-w-md flex-col overflow-x-hidden">
+
+<div class="flex items-center p-4 pb-2 justify-between bg-background-light dark:bg-background-dark sticky top-0 z-10">
+<div class="flex size-12 shrink-0 items-center justify-start">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCV1A2Rlx7WzL_-IuN1TXwz3519knSj-QOhtK-eFAQLlhygN3cgkk0TQroNey3oHNiMb6zqm25dDeC1pZIizU9D3r2tjx2Lw-KZLx9UxNe5-XNF6DJ2A1Fk-8Ei15Z3Z3y-R20bH9XANqo3XZrZEfY7ALv67HhXT3x29DiugQKQoGoztM1xIOfmBMfhdsA6boJqwyJY33s_w_5suSnrMYTW6s8OmiUV1VMvFnqNP4zoqgx4WFrQKOxitmpRi2aJzbJY1TBhFDdbRLRG");'></div>
+</div>
+<h1 class="text-slate-800 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Mindful Space</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 bg-transparent text-slate-800 dark:text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined text-2xl">settings</span>
+</button>
+</div>
+</div>
+<div class="flex-grow px-4 pb-24">
+
+<h2 class="text-slate-800 dark:text-white tracking-tight text-[28px] font-bold leading-tight text-left pb-3 pt-5">How are you feeling, Alex?</h2>
+
+<div class="flex flex-col items-center justify-center py-6">
+<div class="relative flex items-center justify-center">
+<svg class="transform -rotate-90" height="200" width="200">
+<circle cx="100" cy="100" fill="transparent" r="90" stroke="#332f4a" stroke-width="12"></circle>
+<defs>
+<lineargradient id="progressGradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#A890FE;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#94E5FF;stop-opacity:1"></stop>
+</lineargradient>
+</defs>
+<circle cx="100" cy="100" fill="transparent" r="90" stroke="url(#progressGradient)" stroke-dasharray="565.48" stroke-dashoffset="339.29" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center justify-center">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Your Stress Level</p>
+<p class="text-slate-800 dark:text-white text-3xl font-bold">Low</p>
+<button class="mt-2 flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-8 px-4 bg-primary/20 text-primary text-sm font-medium leading-normal">
+<span class="truncate">Check-in</span>
+</button>
+</div>
+</div>
+</div>
+
+<div class="flex items-stretch justify-between gap-4 rounded-xl bg-slate-100 dark:bg-slate-800/50 p-4 shadow-[0_0_4px_rgba(0,0,0,0.1)] bg-gradient-to-br from-[#A890FE]/20 to-[#94E5FF]/20">
+<div class="flex flex-[2_2_0px] flex-col gap-4">
+<div class="flex flex-col gap-1">
+<p class="text-slate-800 dark:text-white text-base font-bold leading-tight">Feeling overwhelmed?</p>
+<p class="text-slate-600 dark:text-slate-400 text-sm font-normal leading-normal">Try a 5-minute breathing exercise to find your calm.</p>
+</div>
+<button class="flex w-fit cursor-pointer items-center justify-center overflow-hidden rounded-xl h-8 px-4 bg-primary text-white gap-2 text-sm font-medium leading-normal">
+<span>Get Suggestion</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+<div class="w-20 h-20 bg-center bg-no-repeat bg-contain rounded-xl flex-1 self-center" data-alt="Friendly AI robot icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA_eX59Y_pYL3cgqEM-u7RXJHKCedBUR1ZsByY5sKUX6J4qYW5_pT_9FPhvYlphPGQWT8Yl2OjVxhIEoeeDwnZVObBvuifJlygAZIPskXshCu1BX9ATVT6Arlw-rGr1y7Yj8bvlWcYU0_yHBQQIfiGacVYf76M3nC6ALgFuUpw83Zv5yoS-nSSGDfWixDmQWKFST_yDE3g1IYXzXivOTQmWDzv1z6Air3EwCErMwu203s5189PoxcnRwBnUsa_IpSh4r414UQnYFXzL");'></div>
+</div>
+<div class="mt-6 flex flex-col items-stretch justify-start rounded-xl shadow-[0_0_4px_rgba(0,0,0,0.1)] bg-slate-100 dark:bg-slate-800/50 overflow-hidden">
+<div class="w-full bg-center bg-no-repeat aspect-[2/1] bg-cover" data-alt="Abstract image of blue and purple ripples" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBwU_D9EeV-KIfSPfWXqN5NJqjZlJPnXh-SrZ-cjjRTbrGE_7khi3Vp2C9Wd19rq2hZ7oFNdVU8PBSUiPZvYw4AyuGNg024AQpzHF9P37e2xuWpBcVTS6gO7mlyxLQ4Ms-2w9fnTLINf6FCqSSzGBj2jBTnDMLmXIMLlKk-jplROKySHnndS-UD3EFVKoQ-9VtzzBtRBWajZVgirb5JxElhTX4lD4CtrSVzvX0OcITtFAHf7bObGvr8tfWq8kNi-XiD76KUoxoZDhgi");'></div>
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-1 p-4">
+<div class="flex items-center gap-3 justify-between">
+<div class="flex flex-col">
+<p class="text-slate-800 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Box Breathing</p>
+<p class="text-slate-600 dark:text-slate-400 text-base font-normal leading-normal">Follow the guide to relax your mind.</p>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-5 bg-primary text-white text-sm font-medium leading-normal">
+<span class="truncate">Begin</span>
+</button>
+</div>
+</div>
+</div>
+
+<div class="mt-8">
+<h3 class="text-slate-800 dark:text-white text-xl font-bold leading-tight">Guided Meditations</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm mt-1">Swipe for more</p>
+<div class="flex gap-4 overflow-x-auto pt-4 pb-2 -mx-4 px-4 snap-x snap-mandatory">
+<div class="flex flex-col rounded-xl bg-slate-100 dark:bg-slate-800/50 w-48 shrink-0 snap-start">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-t-xl" data-alt="A serene pink and blue sky with clouds" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBkCrPi68iLHTt7vBkyftWOf2EHeInxIh9IlRSNygimTHSkMUCEuBzd47jRQQK-JEahivC1TLcIfmrA4543FJiBCxWB_nVFKWoORA0zLVfvkST4OedDUOmdsKyUq2keMSpBDVFcpkESLYAFIzHJAXqNucBPzUvLTXa-03xrg50x242Rhx9ySHI65PK188xamBpojjW7kJtj0ADRGI9jWgJhfOyshuPBoTdGrUQH3eHq6b29-ToaZ6fF9CQNf0tf65l0NfBH6XekCQ5D");'></div>
+<div class="p-3">
+<p class="text-slate-800 dark:text-white font-semibold">Morning Calm</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm">10 min</p>
+</div>
+</div>
+<div class="flex flex-col rounded-xl bg-slate-100 dark:bg-slate-800/50 w-48 shrink-0 snap-start">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-t-xl" data-alt="A dark starry night sky" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC1drX5kHbXIrFxiYRmTydLhd4mL4ikttmPnupWHL103drJRvBtLN4gWgwh0OF7_BY7yWYhC8PfV3pvRjHw-fCd1ws71Qxk6xVahnX1-48asnLIHfQuW716QJNMKYoHoQorltj0dNMviVNdoBOjm3XBmXsSdKRqzyUoaYOUY4Jpckf84HyEP-pPf4pxWyNxx8WPAwyxgcX9ArTSfWSRhCdEXv0s9yGxQFEKiMUBJOBiTgoeMUZvJrOIUDdIE8-k1l0x3U0r7ITFMwz3");'></div>
+<div class="p-3">
+<p class="text-slate-800 dark:text-white font-semibold">Sleep Story</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm">15 min</p>
+</div>
+</div>
+<div class="flex flex-col rounded-xl bg-slate-100 dark:bg-slate-800/50 w-48 shrink-0 snap-start">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-t-xl" data-alt="A calm lake reflecting a forest and mountains" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBvCotlzhqavQQL4cJEqd-5K8Dg_Y52klRJr_-rlf16M_CGX15OFUqza4NAsqp9qMMU4GRcwtHVmsBiprQ34JZmyAskfRstLuR6Zx-djnpep7kgTz2-MRyxnPzf-CvxHQo-951xH8jmy_QURS5LckSdTSEAn_0KxuXqpqwCoFwLuPd3UYArXegRcR4I0FR1uttNqyPrKIzF8djGtr6bsU8-UqZB1V3wB2a9xdMdl4n9Sh9fnjjEo8TESQU-4Bhkw4DldbXXO0h6gUdB");'></div>
+<div class="p-3">
+<p class="text-slate-800 dark:text-white font-semibold">Focus Meditation</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm">5 min</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="fixed bottom-0 left-0 right-0 mx-auto max-w-md">
+<div class="bg-slate-200/80 dark:bg-slate-900/80 backdrop-blur-lg border-t border-slate-300/50 dark:border-slate-700/50 flex justify-around items-center h-20 px-4">
+<button class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 w-16">
+<span class="material-symbols-outlined">home</span>
+<span class="text-xs font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary w-16">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">spa</span>
+<span class="text-xs font-bold">Mindful</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 w-16">
+<span class="material-symbols-outlined">timeline</span>
+<span class="text-xs font-medium">Activity</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 w-16">
+<span class="material-symbols-outlined">person</span>
+<span class="text-xs font-medium">Profile</span>
+</button>
+</div>
+</div>
+</div>
+<script src="assets/main.js"></script>
+</body></html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HealHub - My Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#6A5ACD",
+            "background-light": "#f6f6f8",
+            "background-dark": "#131022",
+            "accent": "#48D1CC",
+            "royal-blue": "#4169E1",
+            "card-light": "#FFFFFF",
+            "card-dark": "#1C1833",
+            "text-light-primary": "#343A40",
+            "text-dark-primary": "#FFFFFF",
+            "text-light-secondary": "#6C757D",
+            "text-dark-secondary": "#A19DB9"
+          },
+          fontFamily: {
+            "display": ["Space Grotesk", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <link rel="stylesheet" href="assets/responsive.css">
+  </head>
+<body class="font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+
+<div class="flex items-center p-4 pb-2 justify-between sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="flex size-12 shrink-0 items-center">
+
+</div>
+<h1 class="text-text-light-primary dark:text-text-dark-primary text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">My Profile</h1>
+<div class="flex w-12 items-center justify-end">
+  <button id="logoutBtn" data-logout class="flex items-center justify-center h-10 px-3 rounded-md bg-transparent text-text-light-primary dark:text-text-dark-primary gap-2" aria-label="Log out">
+    <span class="material-symbols-outlined">logout</span>
+  </button>
+</div>
+</div>
+<main class="flex flex-col flex-1 pb-28">
+
+<div class="flex p-4 @container">
+<div class="flex w-full flex-col gap-4 @[520px]:flex-row @[520px]:justify-between @[520px]:items-center">
+<div class="flex gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full min-h-24 w-24 ring-4 ring-primary/30" data-alt="User profile avatar of Jordan Smith" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCXD8Jd5BDyt9MpnZLKcmLnQEN5ZshUwvZKcTbVaWk4lEZ6KyFrBHqcAKGVm34-o7auP6l99uLxi3y9W_2-ZVM6_VZefy__ZQDedYQrZbrxNIoBNLmoRJaw1z8qRYgKXvlJRdAPcxi7MxDG0yIrPFB8uyRqmdFKDYy7Q47cF1c9tXKJeXtdmo_XsO9qJOH_r8G1dT1cOGMa5fQlYva83csqhb9A7nc3E2k3Wa9obfeCK5qtvHLTCQH2P_WN5uEVzODSN3g0jz9zbl5Y");'></div>
+<div class="flex flex-col justify-center">
+<p class="text-text-light-primary dark:text-text-dark-primary text-[22px] font-bold leading-tight tracking-[-0.015em]">Jordan Smith</p>
+<p class="text-text-light-secondary dark:text-text-dark-secondary text-base font-normal leading-normal">Your Daily Digital Health Companion</p>
+</div>
+</div>
+</div>
+</div>
+<h2 class="text-text-light-primary dark:text-text-dark-primary text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Today's Vitals</h2>
+
+<div class="flex overflow-x-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden pl-4 pr-4">
+<div class="flex items-stretch gap-4">
+<div class="flex h-full flex-1 flex-col gap-4 rounded-xl p-4 bg-card-light dark:bg-card-dark shadow-sm min-w-40">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-red-500">favorite</span>
+<img alt="Small red sparkline chart showing a heart rate trend." class="w-12 h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMUHjxQKw9IPR4UeLrt6t2wHo_ZdMf8CFhhUQmo_H9tp1ghwZhmf3JYqZTgqjPG4ho3vPtp9nkjHtVm74hFOPI3a476xVV1T2TAm5KLVSdxxXaYCuHkXnbc1-auOVX1Dr5q7Wgexfw1wCmpJ6KKrkqth1kOvujlCQRM1fiTfatYKj6qmiRuQZX3WG316rB8dK53o8fscxAxBRb1Qtjy8Thlc82erHFiADcehM868_Q8_wG765TyY7FITwCAwnUydTr6InFtBI2dAfu"/>
+</div>
+<div>
+<p class="text-text-light-primary dark:text-text-dark-primary text-lg font-bold">72 BPM</p>
+<p class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-normal leading-normal">Heart Rate</p>
+</div>
+</div>
+<div class="flex h-full flex-1 flex-col gap-4 rounded-xl p-4 bg-card-light dark:bg-card-dark shadow-sm min-w-40">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-blue-500">bed</span>
+<img alt="Small blue sparkline chart showing a sleep quality trend." class="w-12 h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDG2unwRs3lNyEUrSJpEPFwgNd0cLbOJnVd-8xjpo13w_oNdd6KPQVTOwQ3optuglRa8XqMXW1IrmcDdg0J0ASsFVXfQ7GNmGSrqRhg3duZyohkWlVYb5vvuse6OaJSTXwBsuGjwRtOsTUWp9tdwpiHecQQKajbmzOPzTNfHOgOFYOnBCOTUnOFvDOSJMnQL6O7iLalFAyI1EIfnGPLUtZ502NR4DcigUPOCBqjehW66wd07HPoi7wlpDmodHOHzUG_qDlJVCgKWpo_"/>
+</div>
+<div>
+<p class="text-text-light-primary dark:text-text-dark-primary text-lg font-bold">7h 45m</p>
+<p class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-normal leading-normal">Sleep</p>
+</div>
+</div>
+<div class="flex h-full flex-1 flex-col gap-4 rounded-xl p-4 bg-card-light dark:bg-card-dark shadow-sm min-w-40">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-green-500">footprint</span>
+<img alt="Small green sparkline chart showing a step count trend." class="w-12 h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUk3Rmh9ANVmT7cy0QleCA_pKCMsG6CyBJDNVefP80vt1B73pMrZt2iJRWh5Tmh9htOYmuZEKaZt7H6xjgKku902d68Vawf3de57hQ-QM1fYgEOd1TiHPDu9oWHC_JYquu38tTs90vIJxly1faoT8BKFkR4uurKW1DSDW2VHPIaKYc9HauGibaBWpF7h0LgbtHrQFP2wcU0RvMQDp9rrKjyh5Al2MM6p2r7YICjzoFbUjJt8ujpZgnZ3Cpyhh8ekuhwQ4NdhQtxMNP"/>
+</div>
+<div>
+<p class="text-text-light-primary dark:text-text-dark-primary text-lg font-bold">8,210</p>
+<p class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-normal leading-normal">Steps</p>
+</div>
+</div>
+<div class="flex h-full flex-1 flex-col gap-4 rounded-xl p-4 bg-card-light dark:bg-card-dark shadow-sm min-w-40">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-sky-500">water_drop</span>
+<img alt="Small sky blue sparkline chart showing a water intake trend." class="w-12 h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXWggk8k8AxNL-13-81KltZns1tsNihw-Z9gj29BXjwPnzZP2ZnDerY9YJGjTGf3uYsBidSMKW6mgPh62k9jlP8WJSGpi5CVC0cVQoT7HvfOBcHKrA6mn5ahLQV5Zo-X1ZSLGM-SVbHCpHMRGe4qHowNni_5Sajc1IRnUsXI3FjCwvpz4HBPBQrhuNitcj7VtzIX8I0ILFV2c9o-V2HsAceJG2xpAbzOimsMJNgeZMmtHehqbx4utN9zLzn0PvrmRVaxz8oIkeycPK"/>
+</div>
+<div>
+<p class="text-text-light-primary dark:text-text-dark-primary text-lg font-bold">1.8 L</p>
+<p class="text-text-light-secondary dark:text-text-dark-secondary text-sm font-normal leading-normal">Water</p>
+</div>
+</div>
+</div>
+</div>
+
+<h2 class="text-text-light-primary dark:text-text-dark-primary text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-8">My Goals</h2>
+
+<div class="flex flex-col gap-3 px-4">
+
+<div class="flex items-center gap-4 rounded-xl bg-card-light dark:bg-card-dark p-4 shadow-sm">
+<div class="relative grid size-14 place-items-center">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-slate-200 dark:stroke-slate-700" cx="18" cy="18" fill="none" r="16" stroke-width="3"></circle>
+<circle class="stroke-accent" cx="18" cy="18" fill="none" r="16" stroke-dasharray="82, 100" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<span class="material-symbols-outlined absolute text-text-light-secondary dark:text-text-dark-secondary">footprint</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-text-light-primary dark:text-text-dark-primary">Walk 10,000 steps daily</p>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary">8,210 / 10,000 steps</p>
+</div>
+</div>
+
+<div class="flex items-center gap-4 rounded-xl bg-card-light dark:bg-card-dark p-4 shadow-sm">
+<div class="relative grid size-14 place-items-center">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-slate-200 dark:stroke-slate-700" cx="18" cy="18" fill="none" r="16" stroke-width="3"></circle>
+<circle class="stroke-accent" cx="18" cy="18" fill="none" r="16" stroke-dasharray="100, 100" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<span class="material-symbols-outlined absolute text-text-light-secondary dark:text-text-dark-secondary">self_improvement</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-text-light-primary dark:text-text-dark-primary">Meditate 15 minutes</p>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary">15 / 15 minutes</p>
+</div>
+</div>
+<div class="flex items-center gap-4 rounded-xl bg-card-light dark:bg-card-dark p-4 shadow-sm">
+<div class="relative grid size-14 place-items-center">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-slate-200 dark:stroke-slate-700" cx="18" cy="18" fill="none" r="16" stroke-width="3"></circle>
+<circle class="stroke-accent" cx="18" cy="18" fill="none" r="16" stroke-dasharray="97, 100" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<span class="material-symbols-outlined absolute text-text-light-secondary dark:text-text-dark-secondary">bedtime</span>
+</div>
+<div class="flex-1">
+<p class="font-bold text-text-light-primary dark:text-text-dark-primary">8 hours of sleep</p>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary">7h 45m / 8h</p>
+</div>
+</div>
+</div>
+
+<h2 class="text-text-light-primary dark:text-text-dark-primary text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-8">Recent Activity</h2>
+
+<div class="flex flex-col gap-3 px-4">
+
+<div class="flex items-center gap-4 rounded-xl bg-card-light dark:bg-card-dark p-4 shadow-sm">
+<div class="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-primary/10 dark:bg-primary/20">
+<span class="material-symbols-outlined text-primary">directions_run</span>
+</div>
+<div class="flex-1">
+<p class="font-medium text-text-light-primary dark:text-text-dark-primary">Completed: Morning Run</p>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary">Today, 7:15 AM</p>
+</div>
+</div>
+
+<div class="flex items-center gap-4 rounded-xl bg-card-light dark:bg-card-dark p-4 shadow-sm">
+<div class="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-royal-blue/10 dark:bg-royal-blue/20">
+<span class="material-symbols-outlined text-royal-blue">water_drop</span>
+</div>
+<div class="flex-1">
+<p class="font-medium text-text-light-primary dark:text-text-dark-primary">Logged: 8 glasses of water</p>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary">Today, 1:30 PM</p>
+</div>
+</div>
+
+<div class="flex items-center gap-4 rounded-xl bg-card-light dark:bg-card-dark p-4 shadow-sm">
+<div class="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-accent/10 dark:bg-accent/20">
+<span class="material-symbols-outlined text-accent">spa</span>
+</div>
+<div class="flex-1">
+<p class="font-medium text-text-light-primary dark:text-text-dark-primary">Session: Guided Meditation</p>
+<p class="text-sm text-text-light-secondary dark:text-text-dark-secondary">Yesterday, 9:00 PM</p>
+</div>
+</div>
+</div>
+</main>
+
+<nav class="fixed bottom-0 left-0 right-0 z-10 border-t border-slate-200/50 bg-background-light/80 dark:border-slate-700/50 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="mx-auto flex h-20 max-w-md items-center justify-around px-4">
+<a class="flex flex-col items-center gap-1 text-text-light-secondary dark:text-text-dark-secondary" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-xs">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-text-light-secondary dark:text-text-dark-secondary" href="#">
+<span class="material-symbols-outlined">ecg_heart</span>
+<span class="text-xs">Vitals</span>
+</a>
+<a class="flex flex-col items-center gap-1 bg-gradient-to-br from-primary to-royal-blue text-transparent bg-clip-text" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="text-xs font-bold text-primary dark:text-white">Profile</span>
+</a>
+</div>
+</nav>
+</div>
+<script src="assets/main.js"></script>
+</body></html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HealHub - Book Appointment</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+body{
+  background:#0d0b14;
+  color:#fff;
+  padding-bottom:100px;
+}
+
+
+.header{
+  background:#1d1a27;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.icon-btn{
+  background:#2a2636;
+  border:none;
+  color:#fff;
+  padding:10px 14px;
+  border-radius:50%;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.25s ease;
+}
+.icon-btn:hover{
+  transform:scale(1.15);
+  background:#6b4bff;
+}
+
+.container{
+  padding:16px;
+}
+
+
+.progress{
+  text-align:center;
+  margin:20px 0;
+  color:#b4b1c3;
+}
+.progress .bar{
+  display:flex;
+  gap:6px;
+  justify-content:center;
+  margin-top:8px;
+}
+.bar-fill,.bar-empty{
+  height:8px;
+  flex:1;
+  max-width:80px;
+  border-radius:20px;
+}
+.bar-fill{
+  background:#6b4bff;
+}
+.bar-empty{
+  background:#2a2636;
+}
+
+.section-title{
+  margin:12px 0;
+  font-size:22px;
+  font-weight:700;
+  color:#ffffff;
+}
+
+.doctor-slider{
+  display:flex;
+  overflow-x:auto;
+  gap:16px;
+  padding-bottom:8px;
+  scrollbar-width:none;
+}
+.doctor-slider::-webkit-scrollbar{display:none;}
+
+.doctor-card{
+  min-width:150px;
+  background:#1d1a27;
+  padding:16px;
+  border-radius:16px;
+  text-align:center;
+  transition:0.3s ease;
+  border:2px solid transparent;
+}
+.doctor-card:hover{
+  transform:translateY(-6px) scale(1.05);
+  box-shadow:0 12px 24px rgba(0,0,0,0.4);
+  border-color:#6b4bff;
+}
+
+.selected{
+  border-color:#6b4bff;
+  background:#2a2636;
+  box-shadow:0 0 15px rgba(107,75,255,0.4);
+}
+
+.doc-img{
+  width:100%;
+  padding-bottom:100%;
+  border-radius:50%;
+  background-size:cover;
+  background-position:center;
+}
+
+.calendar-box{
+  background:#1d1a27;
+  padding:16px;
+  border-radius:16px;
+  margin-top:10px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.3);
+}
+
+.calendar-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.icon-btn-small{
+  background:#2a2636;
+  border:none;
+  padding:8px 12px;
+  border-radius:50%;
+  color:#fff;
+  cursor:pointer;
+  transition:0.25s ease;
+}
+.icon-btn-small:hover{
+  background:#6b4bff;
+  transform:scale(1.15);
+}
+
+.calendar-grid{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:10px;
+  text-align:center;
+  margin-top:12px;
+  color:#b4b1c3;
+}
+.calendar-grid span{
+  padding:6px 0;
+}
+
+.fade{
+  opacity:0.3;
+}
+
+.selected-date{
+  background:#6b4bff;
+  color:white;
+  border-radius:50%;
+  padding:6px 0;
+}
+
+.time-grid{
+  margin-top:20px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.time-btn{
+  padding:12px;
+  border-radius:20px;
+  border:2px solid #2a2636;
+  background:#1d1a27;
+  color:white;
+  cursor:pointer;
+  transition:0.25s ease;
+  font-weight:600;
+  text-align:center;
+}
+.time-btn:hover{
+  transform:scale(1.1);
+  background:#6b4bff;
+  border-color:#6b4bff;
+}
+
+.selected-time{
+  background:#6b4bff;
+  border-color:#6b4bff;
+}
+
+.disabled{
+  opacity:0.3;
+  pointer-events:none;
+}
+
+
+.footer{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:20px;
+  background:#0d0b148e;
+  backdrop-filter:blur(10px);
+}
+
+.cta-btn{
+  width:100%;
+  padding:16px;
+  font-size:18px;
+  font-weight:700;
+  background:#6b4bff;
+  color:white;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  transition:0.25s ease;
+}
+.cta-btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 15px rgba(107,75,255,0.6);
+}
+
+
+@media(max-width:600px){
+  .time-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+@media(max-width:400px){
+  .time-grid{
+    grid-template-columns:repeat(1,1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <button class="icon-btn">←</button>
+  <h1>Book Appointment</h1>
+  <div style="width:32px;"></div>
+</header>
+
+<main class="container">
+
+  <section class="progress">
+    <p>Step 1 of 3</p>
+    <div class="bar">
+      <div class="bar-fill"></div>
+      <div class="bar-empty"></div>
+      <div class="bar-empty"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Choose a Doctor</h2>
+
+    <div class="doctor-slider">
+
+      <div class="doctor-card selected">
+        <div class="doc-img" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuDsDf2q79NSokc-S8YBYHLHlNSgA1BR7YzgaunZu7lRrR8jqAPgVv0KbDw2QIT0bMzzLHPcTXPSu-O2MvR0RrQ0vJ1fp-7-_SqKtloGNjqDXBK4EXMwEvEsAM9hhwsQkfsNFlPcGrUrVQTdsvPPq2yjmHCfP-KIHsfPSO2OicCp5h0pYSsUGhNEKlrZ9ZDHX_iMtQ3q_E1CSx6grwjyF7LxJnAPjCn1Wwr13-C9lAeGdvs_HgR7nR4OKG2GXrqvB00265C0rV3bcBnz');"></div>
+        <h3>Dr. Emily Carter</h3>
+        <p style="color:#b4b1c3;font-size:14px;">General Physician</p>
+      </div>
+
+      <div class="doctor-card">
+        <div class="doc-img" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuC5o20PKNXtqXvZnole83QrZGwFmynS0juWRualM8XXbYlhZaS9A__UIID79vfEcgM3dg2leZBRXStYCFbcbkNp2JQB_YYJrCaO0BRiydoEGr3vYnws9egQKGK8OAE27Xh4Ujgr6c5NNc3sy_4NtOdkJ_pogPCESP4pOEdaACisywMLEt8_W4aWsyq1I8AkddEKct6aQpW6Ule1w3KEjVdvjhOEuaArEvvl8kps9utQHYUM43LWrULCjCA9xSiLLzghkeZoz9vtM8Wm');"></div>
+        <h3>Dr. Ben Adams</h3>
+        <p style="color:#b4b1c3;font-size:14px;">Cardiologist</p>
+      </div>
+
+      <div class="doctor-card">
+        <div class="doc-img" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuAL71EQUL3aLF0xlnnVzfFmMcbpXvactfq1g8mCJOmJic0VNmrruz-_G4dkGnpb4-Q7kVqC_FYzNlBn3ec8AeHx-MP0WGbUx3TJDBZ1IPK1OEkx-tl4k6N-T78_FHzaEa7LXrAph-ju-JjA_pBqCVsiIbjzSVTbfswDiRfDcKFwfbpfRcgiD0JzoOmonO3kr1wNCim_-XBRJwVLmFsVl5Vchof5Xqt-1JYmU2HYmgzhS76KoJM-8e4IhKfDqfinfldb0_KHygRGVtXd');"></div>
+        <h3>Dr. Olivia Chen</h3>
+        <p style="color:#b4b1c3;font-size:14px;">Dermatologist</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <section>
+    <h2 class="section-title">Select Date & Time</h2>
+
+    <div class="calendar-box">
+      <div class="calendar-header">
+        <button class="icon-btn-small">‹</button>
+        <h3>December 2024</h3>
+        <button class="icon-btn-small">›</button>
+      </div>
+
+      <div class="calendar-grid">
+        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span>
+        <span>Th</span><span>Fr</span><span>Sa</span>
+
+        <span class="fade">1</span><span class="fade">2</span><span class="fade">3</span><span class="fade">4</span>
+        <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+
+        <span class="selected-date">11</span>
+
+        <span>12</span><span>13</span><span class="fade">14</span>
+        <span>15</span><span>16</span><span>17</span><span>18</span>
+        <span>19</span><span>20</span>
+
+        <span class="fade">21</span><span class="fade">22</span>
+        <span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+        <span class="fade">28</span><span>29</span><span>30</span><span>31</span>
+      </div>
+    </div>
+
+
+    <div class="time-grid">
+      <button class="time-btn">09:30 AM</button>
+      <button class="time-btn">10:00 AM</button>
+      <button class="time-btn selected-time">10:30 AM</button>
+      <button class="time-btn">11:00 AM</button>
+      <button class="time-btn disabled">11:30 AM</button>
+      <button class="time-btn">02:00 PM</button>
+      <button class="time-btn">02:30 PM</button>
+      <button class="time-btn">03:00 PM</button>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+  <button class="cta-btn">Proceed to Confirm</button>
+</footer>
+
+<script>
+
+document.querySelectorAll(".doctor-card").forEach(card=>{
+  card.addEventListener("click",()=>{
+    document.querySelectorAll(".doctor-card")
+      .forEach(c=>c.classList.remove("selected"));
+    card.classList.add("selected");
+  });
+});
+
+document.querySelectorAll(".time-btn:not(.disabled)").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".time-btn")
+      .forEach(b=>b.classList.remove("selected-time"));
+    btn.classList.add("selected-time");
+  });
+});
+</script>
+
+</body>
+</html>

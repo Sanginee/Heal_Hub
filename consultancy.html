@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HealHub - Doctor Consultation</title>
+
+ 
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+  <style>
+
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24;
+      font-family: 'Material Symbols Outlined', sans-serif;
+      display:inline-block;
+      line-height:1;
+      vertical-align:middle;
+    }
+
+    :root{
+      --bg: #0d0b14;            
+      --card: #1d1a27;          
+      --muted: #2a2636;          
+      --primary: #6b4bff;      
+      --primary-2: #9c7bff;    
+      --accent: #4a5cff;         
+      --text: #ffffff;
+      --subtext: #b4b1c3;
+      --success: #34d399;
+      --glass: rgba(255,255,255,0.03);
+      --radius: 14px;
+      --maxw: 920px;
+      --gutter: 16px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.35;
+    }
+
+    .app {
+      width:100%;
+      max-width:var(--maxw);
+      margin:0 auto;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      padding:calc(var(--gutter)*1.0);
+      gap:12px;
+      position:relative;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      background:transparent;
+      padding:10px 6px;
+      position:sticky;
+      top:0;
+      z-index:40;
+      backdrop-filter: blur(6px);
+    }
+    .top-left, .top-right { width:44px; height:44px; display:grid; place-items:center; }
+    .menu-btn{
+      display:inline-grid; place-items:center;
+      width:44px; height:44px; border-radius:12px;
+      background:var(--card);
+      border:1px solid rgba(255,255,255,0.02);
+      cursor:pointer;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .menu-btn:hover { transform:translateY(-4px) scale(1.03); box-shadow:0 14px 32px rgba(80,75,255,0.14); }
+    .title { flex:1; text-align:center; font-weight:700; font-size:1rem; }
+
+    .search-wrap { padding:6px 0 4px; }
+    .search {
+      display:flex;
+      gap:0;
+      background:var(--muted);
+      border-radius:12px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.02);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+    .search .icon {
+      width:48px;
+      display:grid; place-items:center;
+      color:var(--subtext);
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+    }
+    .search input{
+      flex:1;
+      border:0;
+      background:transparent;
+      color:var(--text);
+      padding:12px 14px;
+      font-size:15px;
+      outline:none;
+    }
+
+   
+    .chips {
+      display:flex;
+      gap:10px;
+      overflow:auto;
+      padding:10px 0 6px;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+    }
+    .chips::-webkit-scrollbar{display:none}
+    .chip {
+      white-space:nowrap;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:12px;
+      font-weight:600;
+      font-size:14px;
+      cursor:pointer;
+      transition:transform .15s ease, box-shadow .15s ease;
+      background:var(--card);
+      border:1px solid rgba(255,255,255,0.02);
+      color:var(--subtext);
+    }
+    .chip:hover{ transform:translateY(-6px); box-shadow:0 18px 40px rgba(16,16,40,0.5); }
+    .chip.active {
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      color:#fff;
+      box-shadow: 0 18px 42px rgba(107,75,255,0.18);
+    }
+    .cards { display:flex; flex-direction:column; gap:12px; padding-bottom:90px; }
+    .card {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding:14px;
+      background:var(--card);
+      border-radius:14px;
+      transition: transform .18s cubic-bezier(.2,.9,.25,1), box-shadow .18s;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .card:hover { transform:translateY(-8px) scale(1.01); box-shadow: 0 30px 60px rgba(5,5,20,0.55); }
+    .avatar {
+      width:76px; height:76px; border-radius:10px;
+      background-size:cover; background-position:center;
+      flex-shrink:0;
+      box-shadow: 0 8px 26px rgba(0,0,0,0.45), inset 0 -6px 20px rgba(255,255,255,0.02);
+    }
+    .card-body { flex:1; display:flex; gap:8px; flex-direction:column; }
+    .name-row { display:flex; align-items:center; gap:10px; }
+    .doc-name { font-weight:700; font-size:16px; }
+    .badge-online {
+      width:9px; height:9px; border-radius:50%; background:var(--success);
+      box-shadow:0 6px 18px rgba(52,211,153,0.12);
+    }
+    .role { color:var(--subtext); font-size:13px; }
+    .rating { display:flex; align-items:center; gap:6px; color:var(--subtext); font-size:13px; margin-top:6px; }
+
+    .card-actions { display:flex; align-items:center; gap:10px; }
+    .btn-book {
+      padding:8px 14px;
+      border-radius:10px;
+      font-weight:700;
+      cursor:pointer;
+      border:0;
+      background: linear-gradient(90deg, rgba(107,75,255,0.08), rgba(156,123,255,0.06));
+      color:var(--primary);
+      transition: transform .16s ease, box-shadow .16s ease, background .18s;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+    .btn-book:hover {
+      transform:translateY(-6px) scale(1.03);
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      color:#fff;
+      box-shadow: 0 18px 40px rgba(76,64,255,0.16);
+    }
+
+   
+    .bottom-nav-wrap {
+      position:fixed;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:10px;
+      width:100%;
+      max-width:var(--maxw);
+      padding:0 var(--gutter);
+      pointer-events:none;
+      z-index:60;
+    }
+    .bottom-nav {
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:space-around;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      padding:8px 12px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.03);
+      pointer-events:auto;
+    }
+    .nav-item { display:flex; flex-direction:column; align-items:center; gap:6px; padding:8px 10px; color:var(--subtext); font-size:12px; cursor:pointer; border-radius:10px; transition: transform .12s ease; }
+    .nav-item.active { color:var(--primary); transform:translateY(-6px); box-shadow: 0 16px 40px rgba(107,75,255,0.12); }
+    .nav-item .mat { font-size:22px; }
+
+    @media (min-width:900px){
+      .app { padding:20px 28px; }
+      .title { font-size:1.05rem; }
+      .cards { gap:16px; }
+      .card { padding:18px; border-radius:16px; }
+      .avatar { width:92px; height:92px; border-radius:12px; }
+    }
+    @media (max-width:520px){
+      .menu-btn, .top-right { width:40px; height:40px; }
+      .card { padding:12px; }
+      .avatar { width:64px; height:64px; border-radius:10px; }
+      .chip { padding:8px 12px; font-size:13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" role="application" aria-label="HealHub Doctor Consultation">
+
+    <header class="topbar" role="banner">
+      <div class="top-left">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+
+      <div class="title">Consult a Specialist</div>
+
+      <div class="top-right">
+        <button class="menu-btn" id="notifBtn" aria-label="Notifications">
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="search-wrap">
+      <div class="search" role="search" aria-label="Search doctors">
+        <div class="icon" aria-hidden="true">
+          <span class="material-symbols-outlined">search</span>
+        </div>
+        <input id="searchInput" type="text" placeholder="Search doctor or specialization" aria-label="Search input">
+      </div>
+    </div>
+
+    <div class="chips" id="chips" role="tablist" aria-label="Filter specialties">
+      <div class="chip active" data-filter="all" role="tab" tabindex="0">All</div>
+      <div class="chip" data-filter="Cardiologist" role="tab" tabindex="0">Cardiologist</div>
+      <div class="chip" data-filter="Dermatologist" role="tab" tabindex="0">Dermatologist</div>
+      <div class="chip" data-filter="Neurologist" role="tab" tabindex="0">Neurologist</div>
+    </div>
+
+    <section class="cards" id="cards" aria-live="polite">
+ 
+      <article class="card" data-role="Cardiologist">
+        <div class="avatar" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuAzJiUtgco4oK5OBDIBeeM2GXzluJp2HyVG1yIIBr8z9y9p5N79oqs5NvSMfHaNnScenOu-RT6qV5q578Nepmgts17jnPAJtvcInMX9-fiELaGj32OiesIZP6OHJd_pHZDsBlEF3V4L5SMh1QCzofMcmpAg12_ZOV82UO_17W9NVZH7-mHiBGaROS-Gm14ZIWXOdwMirriwzuOZQvMirLFKI7D8RLXgS8w2NQUGnyXrqlGBjfhilIPCpau98atKBZfOLJY3KB6fxlvP');"></div>
+        <div class="card-body">
+          <div class="name-row">
+            <div>
+              <div class="doc-name">Dr. Evelyn Reed</div>
+              <div class="role">Cardiologist</div>
+            </div>
+            <div style="flex:1"></div>
+            <div class="badge-online" aria-hidden="true" title="Online"></div>
+          </div>
+          <div class="rating"><span class="material-symbols-outlined" style="font-size:16px">star</span><span>4.9 (120 reviews)</span></div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-book" data-doc="Dr. Evelyn Reed">Book Now</button>
+        </div>
+      </article>
+
+      <article class="card" data-role="Dermatologist">
+        <div class="avatar" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuByPK2BTxKIMQx4bN5i9ioq1-ZPCGPEl2ysz5GVHJzpHQ5iEjnlmNxAHzD59a7WrYZsAAvuojQSqms5T4BqCe7R2kTrRYIOKSTFZUMQMa-cYS6lOHb2hlCzDGIUBNwMw2AznsICKZ4vGbJOlQyEI0n9760auDIjzDCM1zFIiUYnEJNptBO4wwediBGUvX7V55_Drh6R0QY36-2q0ymjRmJwY7vsKPC8OD_eGW2cpZyVz1bQ3ZJzfIUOGWeAdubdwkp04IK_rJHdD3cY');"></div>
+        <div class="card-body">
+          <div class="name-row">
+            <div>
+              <div class="doc-name">Dr. Marcus Thorne</div>
+              <div class="role">Dermatologist</div>
+            </div>
+            <div style="flex:1"></div>
+          </div>
+          <div class="rating"><span class="material-symbols-outlined" style="font-size:16px">star</span><span>4.8 (95 reviews)</span></div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-book" data-doc="Dr. Marcus Thorne">Book Now</button>
+        </div>
+      </article>
+
+      <article class="card" data-role="Neurologist">
+        <div class="avatar" style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuCzFzO3XwOlSEdvuD4zg200kchmBC3M-gA8umtv7FvE_I1D5v2EETiuasFw49dOlINaGe35zSHoWBV4VsrI6JNHVE-o7ID1Ned5rjaU3nugEINjSXj6KWUlK4Mxbr4nNzAVGxDQYlCS0Jh4xAuiRY__NP1jSrL85-VHQ4PYJL9jwy5ow0GiElrmqZKHddkP_xvAB-39z8MKugmJ4bL2O_Bp-FLBsya_kORu5BokYnLZlL2hw0nMqhYSOuFr_YZ615Fi0wgMJd8RaeVe');"></div>
+        <div class="card-body">
+          <div class="name-row">
+            <div>
+              <div class="doc-name">Dr. Alisha Chen</div>
+              <div class="role">Neurologist</div>
+            </div>
+            <div style="flex:1"></div>
+          </div>
+          <div class="rating"><span class="material-symbols-outlined" style="font-size:16px">star</span><span>5.0 (210 reviews)</span></div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-book" data-doc="Dr. Alisha Chen">Book Now</button>
+        </div>
+      </article>
+    </section>
+
+    <div class="bottom-nav-wrap" aria-hidden="false">
+      <nav class="bottom-nav" role="navigation" aria-label="Bottom navigation">
+        <div class="nav-item active" data-nav="find" tabindex="0">
+          <span class="material-symbols-outlined mat">person_search</span>
+          <span>Find Doctor</span>
+        </div>
+        <div class="nav-item" data-nav="appts" tabindex="0">
+          <span class="material-symbols-outlined mat">event_note</span>
+          <span>Appointments</span>
+        </div>
+        <div class="nav-item" data-nav="rx" tabindex="0">
+          <span class="material-symbols-outlined mat">medication</span>
+          <span>Prescriptions</span>
+        </div>
+        <div class="nav-item" data-nav="profile" tabindex="0">
+          <span class="material-symbols-outlined mat">person</span>
+          <span>Profile</span>
+        </div>
+      </nav>
+    </div>
+
+  </div>
+
+  <script>
+    (function(){
+ 
+      const $ = sel => document.querySelector(sel);
+      const $$ = sel => Array.from(document.querySelectorAll(sel));
+
+      const chips = $$('#chips .chip');
+      const cards = $$('#cards .card');
+
+      function setActiveChip(chipEl){
+        chips.forEach(c => c.classList.remove('active'));
+        chipEl.classList.add('active');
+      }
+
+      function filterBy(filter){
+        cards.forEach(card => {
+          const role = card.getAttribute('data-role') || '';
+          if(filter === 'all' || role === filter){
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      }
+
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const f = chip.getAttribute('data-filter') || 'all';
+          setActiveChip(chip);
+          filterBy(f);
+        });
+     
+        chip.addEventListener('keydown', (e) => {
+          if(e.key === 'Enter' || e.key === ' '){
+            e.preventDefault();
+            chip.click();
+          }
+        });
+      });
+      const searchInput = $('#searchInput');
+      searchInput.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        cards.forEach(card => {
+          const name = card.querySelector('.doc-name').textContent.toLowerCase();
+          const role = card.querySelector('.role').textContent.toLowerCase();
+          const match = !q || name.includes(q) || role.includes(q);
+          card.style.display = match ? '' : 'none';
+        });
+
+        if(q) chips.forEach(c => c.classList.remove('active'));
+        else { // if search cleared, reselect 'All'
+          const allChip = chips.find(c => c.getAttribute('data-filter') === 'all');
+          if(allChip) setActiveChip(allChip);
+        }
+      });
+
+      $$('.btn-book').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const original = btn.textContent;
+          const doc = btn.getAttribute('data-doc') || 'Doctor';
+          btn.disabled = true;
+          btn.textContent = 'Confirmed ✓';
+          btn.style.transform = 'translateY(-4px) scale(1.02)';
+          setTimeout(() => {
+            btn.disabled = false;
+            btn.style.transform = '';
+            btn.textContent = original;
+          }, 1200);
+
+         
+          showToast(`${doc} — Booking requested`);
+        });
+      });
+
+      const navItems = $$('.nav-item');
+      navItems.forEach(item => {
+        item.addEventListener('click', () => {
+          navItems.forEach(n => n.classList.remove('active'));
+          item.classList.add('active');
+        });
+        item.addEventListener('keydown', (e) => {
+          if(e.key === 'Enter' || e.key === ' '){
+            e.preventDefault();
+            item.click();
+          }
+        });
+      });
+
+     
+      function showToast(text){
+        const t = document.createElement('div');
+        t.textContent = text;
+        t.style.position = 'fixed';
+        t.style.left = '50%';
+        t.style.transform = 'translateX(-50%)';
+        t.style.bottom = '110px';
+        t.style.padding = '10px 16px';
+        t.style.borderRadius = '12px';
+        t.style.background = 'linear-gradient(90deg,var(--primary),var(--primary-2))';
+        t.style.color = '#fff';
+        t.style.boxShadow = '0 12px 36px rgba(0,0,0,0.5)';
+        t.style.zIndex = 9999;
+        document.body.appendChild(t);
+        setTimeout(()=> t.style.opacity = '0', 1200);
+        setTimeout(()=> document.body.removeChild(t), 1700);
+      }
+
+    
+      document.addEventListener('keydown', (e) => {
+        if(e.key === 'Tab') document.body.classList.add('show-focus');
+      });
+
+      
+      filterBy('all');
+
+    })();
+  </script>
+</body>
+</html>

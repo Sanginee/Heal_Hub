@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HealHub - Your Daily Digital Health Companion</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3713ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#131022",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            @apply font-display bg-background-light dark:bg-background-dark text-gray-800 dark:text-gray-200;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <style>
+        /* 3D hover effect for buttons on this page */
+        .btn-3d{
+            --btn-elevation: 8px;
+            --btn-elevation-hover: 20px;
+            transition: transform 180ms cubic-bezier(.2,.8,.2,1), box-shadow 180ms cubic-bezier(.2,.8,.2,1), background-color 160ms;
+            transform: translateZ(0);
+            will-change: transform, box-shadow;
+            box-shadow: 0 var(--btn-elevation) 24px rgba(2,6,23,0.12);
+            backface-visibility: hidden;
+            -webkit-font-smoothing:antialiased;
+        }
+        .btn-3d:hover{
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 var(--btn-elevation-hover) 36px rgba(2,6,23,0.18);
+        }
+        .btn-3d:active{
+            transform: translateY(-2px) scale(0.998);
+            box-shadow: 0 10px 22px rgba(2,6,23,0.14);
+            transition-duration: 120ms;
+        }
+        /* Slightly lighter shadow for dark mode */
+        .dark .btn-3d{ box-shadow: 0 var(--btn-elevation) 28px rgba(0,0,0,0.45); }
+        .dark .btn-3d:hover{ box-shadow: 0 var(--btn-elevation-hover) 44px rgba(0,0,0,0.55); }
+    </style>
+<link rel="stylesheet" href="assets/responsive.css">
+  </head>
+<body class="bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full flex-col font-display group/design-root overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="container mx-auto flex items-center p-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">health_and_safety</span>
+<h2 class="text-gray-900 dark:text-white text-xl font-bold leading-tight">HealHub</h2>
+</div>
+<nav class="hidden md:flex items-center gap-6 ml-10">
+<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#features">Features</a>
+<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#why-us">Why Us</a>
+<a class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="#testimonials">Testimonials</a>
+</nav>
+<div class="ml-auto">
+    <button id="homeSignupBtn" class="btn-3d flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide">
+        <span class="truncate">Sign Up</span>
+    </button>
+</div>
+</div>
+</header>
+<main>
+<!-- HeroSection -->
+<section class="relative">
+<div class="container mx-auto px-4 py-16 sm:py-24 md:py-32">
+<div class="absolute inset-0 -z-10 overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-[#6A4C9C] to-[#4A86E8] opacity-20 dark:opacity-30 blur-3xl"></div>
+</div>
+<div class="flex flex-col gap-6 items-center text-center">
+<h1 class="text-gray-900 dark:text-white text-4xl font-black leading-tight tracking-tighter md:text-6xl max-w-3xl">Take Control of Your Health, All in One Place</h1>
+<h2 class="text-gray-600 dark:text-gray-300 text-lg md:text-xl font-normal leading-normal max-w-2xl">HealHub is your daily digital health companion for a balanced life.</h2>
+<button id="heroGetStarted" class="btn-3d mt-4 flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-wide shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 transition-shadow">
+    <span class="truncate">Get Started for Free</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Introductory Text -->
+<section class="container mx-auto px-4 py-16 sm:py-20 text-center">
+<h3 class="text-gray-900 dark:text-white tracking-tight text-3xl font-bold leading-tight">Your All-in-One Health Solution</h3>
+<p class="mt-4 text-gray-600 dark:text-gray-300 text-lg font-normal leading-relaxed max-w-3xl mx-auto">HealHub integrates every aspect of your well-being into a single, intuitive platform. From mental clarity to physical fitness, we've got you covered.</p>
+</section>
+<!-- FeatureSection -->
+<section class="container mx-auto px-4 py-16 sm:py-20" id="features">
+<div class="flex flex-col gap-4 text-center">
+<h3 class="text-gray-900 dark:text-white tracking-tight text-3xl font-bold leading-tight">Everything You Need for a Healthier You</h3>
+<p class="text-gray-600 dark:text-gray-300 text-lg font-normal leading-relaxed max-w-3xl mx-auto">Explore our core features designed to empower your health journey.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+<div data-href="mental.html" class="flex flex-col gap-4 rounded-xl border border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-background-dark/50 p-6 text-center items-center">
+<div class="flex items-center justify-center size-12 rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">sentiment_satisfied</span>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="text-gray-900 dark:text-white text-lg font-bold leading-tight">Mental Wellness</h4>
+<p class="text-gray-600 dark:text-gray-400 text-base font-normal leading-normal">Track your mood, practice meditation, and find your calm.</p>
+</div>
+</div>
+<div data-href="diet.html" class="flex flex-col gap-4 rounded-xl border border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-background-dark/50 p-6 text-center items-center">
+<div class="flex items-center justify-center size-12 rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">restaurant_menu</span>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="text-gray-900 dark:text-white text-lg font-bold leading-tight">Diet Planner</h4>
+<p class="text-gray-600 dark:text-gray-400 text-base font-normal leading-normal">Get personalized meal plans tailored to your goals.</p>
+</div>
+</div>
+<div data-href="period.html" class="flex flex-col gap-4 rounded-xl border border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-background-dark/50 p-6 text-center items-center">
+<div class="flex items-center justify-center size-12 rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="text-gray-900 dark:text-white text-lg font-bold leading-tight">Period Tracker</h4>
+<p class="text-gray-600 dark:text-gray-400 text-base font-normal leading-normal">Stay informed with intelligent and predictive cycle tracking.</p>
+</div>
+</div>
+<div data-href="appointment.html" class="flex flex-col gap-4 rounded-xl border border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-background-dark/50 p-6 text-center items-center">
+<div class="flex items-center justify-center size-12 rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">event_available</span>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="text-gray-900 dark:text-white text-lg font-bold leading-tight">Doctor Booking</h4>
+<p class="text-gray-600 dark:text-gray-400 text-base font-normal leading-normal">Easily find, schedule, and manage appointments.</p>
+</div>
+</div>
+<div data-href="sos.html" class="flex flex-col gap-4 rounded-xl border border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-background-dark/50 p-6 text-center items-center">
+<div class="flex items-center justify-center size-12 rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">sos</span>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="text-gray-900 dark:text-white text-lg font-bold leading-tight">SOS Safety</h4>
+<p class="text-gray-600 dark:text-gray-400 text-base font-normal leading-normal">Your safety is a tap away with instant emergency alerts.</p>
+</div>
+</div>
+<div data-href="exercise.html" class="flex flex-col gap-4 rounded-xl border border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-background-dark/50 p-6 text-center items-center">
+<div class="flex items-center justify-center size-12 rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">fitness_center</span>
+</div>
+<div class="flex flex-col gap-1">
+<h4 class="text-gray-900 dark:text-white text-lg font-bold leading-tight">Workout Plans</h4>
+<p class="text-gray-600 dark:text-gray-400 text-base font-normal leading-normal">Custom fitness routines to help you reach your goals.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- "Why Choose Us?" Section -->
+<section class="bg-gray-100 dark:bg-background-dark/70 py-16 sm:py-20" id="why-us">
+<div class="container mx-auto px-4">
+<div class="flex flex-col gap-4 text-center">
+<h3 class="text-gray-900 dark:text-white tracking-tight text-3xl font-bold leading-tight">Why HealHub is Your Best Choice</h3>
+<p class="text-gray-600 dark:text-gray-300 text-lg font-normal leading-relaxed max-w-3xl mx-auto">We're committed to providing a seamless and secure experience for your health journey.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 text-center">
+<div class="flex flex-col items-center gap-3">
+<span class="material-symbols-outlined text-primary text-4xl">all_inclusive</span>
+<h4 class="text-gray-900 dark:text-white text-xl font-bold">All-in-One</h4>
+<p class="text-gray-600 dark:text-gray-400">Manage every facet of your health from a single, unified dashboard.</p>
+</div>
+<div class="flex flex-col items-center gap-3">
+<span class="material-symbols-outlined text-primary text-4xl">person</span>
+<h4 class="text-gray-900 dark:text-white text-xl font-bold">Personalized</h4>
+<p class="text-gray-600 dark:text-gray-400">Receive insights and plans tailored specifically to your body and goals.</p>
+</div>
+<div class="flex flex-col items-center gap-3">
+<span class="material-symbols-outlined text-primary text-4xl">verified_user</span>
+<h4 class="text-gray-900 dark:text-white text-xl font-bold">Secure &amp; Private</h4>
+<p class="text-gray-600 dark:text-gray-400">Your data is encrypted and protected with industry-leading security.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="container mx-auto px-4 py-16 sm:py-20" id="testimonials">
+<div class="flex flex-col gap-4 text-center">
+<h3 class="text-gray-900 dark:text-white tracking-tight text-3xl font-bold leading-tight">Loved by People Worldwide</h3>
+<p class="text-gray-600 dark:text-gray-300 text-lg font-normal leading-relaxed max-w-3xl mx-auto">Hear what our users have to say about their journey with HealHub.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-12">
+<div class="flex flex-col gap-4 rounded-xl border border-gray-200 dark:border-gray-800 bg-background-light dark:bg-background-dark p-6">
+<p class="text-gray-700 dark:text-gray-300 italic">"HealHub has revolutionized how I manage my health. The diet planner is a game-changer!"</p>
+<div class="flex items-center gap-3 mt-auto">
+<img class="size-10 rounded-full object-cover" data-alt="A portrait of a smiling woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDADc3U3Hh-OtfZ_3mF2E6y9iJ1U5rgaazgdlMZ6FtvolMEyUX3ty2GafZfz_-kcpjYGglw2LpOiuOgrOXZtpkToKONPC0JKqnztrogFR0b9V5oS2fFQSrP1BaW3S4uwl8qPpLwKTfLftSi4QMgrdPxQURFnl2TA46cz7k0X1OpWcnDTF5qaAkdBoPbU2i6NMAp70na5pUvJv-QRMSLkafL7UHbeM4fU-TsUPfvH3-1DOy1sKTPNiWnRHAHmjcGwIy2eDLRAdRfJw4Q"/>
+<div>
+<p class="font-bold text-gray-900 dark:text-white">Sarah L.</p>
+<script src="assets/main.js"></script>
+<p class="text-sm text-gray-500 dark:text-gray-400">Fitness Enthusiast</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-gray-200 dark:border-gray-800 bg-background-light dark:bg-background-dark p-6">
+<p class="text-gray-700 dark:text-gray-300 italic">"The mental wellness features have been incredibly helpful for managing stress. It's like having a mindfulness coach in my pocket."</p>
+<div class="flex items-center gap-3 mt-auto">
+<img class="size-10 rounded-full object-cover" data-alt="A portrait of a smiling man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYvyJnEsCKOmZjT7TUA6tSdNAIU1NvyVcTtiIdWsZLuxdhA6tbZle8sIPOL0Mm0KhAKAXl5MxeU2b4ss4x1yB3PXma3ClKqWHP7Uu8w-YoHLXBZ8hIuRC3xZsHVECSnNvaQjdBXtabKJSWkAYDwhH2mC9b3IhfyPANqLv8HqHT0KdXzhyTBUZ7196sn9FRdtzT16--z_vfDY1MJO9vJcQtGJnkL7taHrE8LgEw9f2hNPWwY0xAG-9y5jdmJX6GWkAhZ38_GfUy8fg3"/>
+<div>
+<p class="font-bold text-gray-900 dark:text-white">Mike R.</p>
+<p class="text-sm text-gray-500 dark:text-gray-400">Software Developer</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-gray-200 dark:border-gray-800 bg-background-light dark:bg-background-dark p-6">
+<p class="text-gray-700 dark:text-gray-300 italic">"As a busy professional, booking doctor's appointments has never been easier. This app saves me so much time and hassle."</p>
+<div class="flex items-center gap-3 mt-auto">
+<img class="size-10 rounded-full object-cover" data-alt="A portrait of another smiling woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjoOPYBXCoIZnfpYxr2NRMMajgBLyW09FBqM1Of-NRI1GnO8mFZRLCfrO91kDeHBbs6L-PgOJo9aXHcJ7l7sMp-WZQNZRgqlaEcrMLe-vwwpoLq5166evEgnL-O5M53eKUHVqvg8z8-OE3IGHyBVY2zlaHNOuj0WxzhSR_3z6253uRRpjyFewNdH38PPzEW96kAkDftmRILYqdWAnvFA9pHgsSzRP1ZOXYoWP8ZrLABc4BHlOvas-8-sQXJEVJPdbxbhAm_QfoLBPQ"/>
+<div>
+<p class="font-bold text-gray-900 dark:text-white">Jessica P.</p>
+<p class="text-sm text-gray-500 dark:text-gray-400">Marketing Manager</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-16 sm:py-20">
+<div class="container mx-auto px-4">
+<div class="rounded-xl p-8 md:p-12 text-center bg-gradient-to-r from-[#6A4C9C] to-[#4A86E8]">
+<div class="flex flex-col gap-4 items-center">
+<h3 class="text-white tracking-tight text-3xl font-bold leading-tight">Start Your Wellness Journey Today</h3>
+<p class="text-white/80 text-lg font-normal leading-relaxed max-w-2xl">Join thousands of users who are taking control of their health with HealHub. It's free to get started.</p>
+<button id="ctaSignUpNow" class="btn-3d mt-4 flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-6 bg-white text-primary text-base font-bold leading-normal tracking-wide shadow-lg hover:bg-gray-100 transition-colors">
+    <span class="truncate">Sign Up Now</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-gray-100 dark:bg-background-dark/70">
+<div class="container mx-auto px-4 py-8">
+<div class="flex flex-col md:flex-row items-center justify-between gap-4">
+<p class="text-sm text-gray-600 dark:text-gray-400">© 2024 HealHub. All rights reserved.</p>
+<div class="flex items-center gap-4">
+<a class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary" href="#">Terms of Service</a>
+<a class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary" href="#">Privacy Policy</a>
+<a class="text-sm text-gray-600 dark:text-gray-400 hover:text-primary" href="#">Contact</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

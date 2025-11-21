@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HealHub - SOS Emergency</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#3713ec",
+              "background-light": "#F8F9FA",
+              "background-dark": "#131022",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {
+                "DEFAULT": "0.5rem", 
+                "lg": "1rem", 
+                "xl": "1.5rem", 
+                "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        .gradient-button {
+            background-image: linear-gradient(to right, #6a11cb, #2575fc);
+        }
+        .gradient-button-active {
+            background-color: #FF3B30;
+            background-image: none;
+        }
+        .gradient-border-mask {
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+    <link rel="stylesheet" href="assets/responsive.css">
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+
+<div class="flex items-center p-4 pb-2 justify-between bg-background-light dark:bg-background-dark">
+<div class="flex size-12 shrink-0 items-center justify-start text-zinc-900 dark:text-white">
+<span class="material-symbols-outlined text-3xl" style="color: #6a11cb;">health_and_safety</span>
+</div>
+<h1 class="text-zinc-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">SOS Emergency</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 w-10 bg-transparent text-zinc-900 dark:text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0">
+<span class="material-symbols-outlined">info</span>
+</button>
+</div>
+</div>
+
+<div class="flex flex-col items-center justify-center pt-12 pb-6 px-4">
+  <div class="relative flex items-center justify-center">
+    <div class="absolute h-44 w-44 rounded-full gradient-button opacity-30 animate-pulse"></div>
+    <button id="sosButton" aria-label="Activate SOS" class="relative flex h-36 w-36 sm:h-44 sm:w-44 md:h-56 md:w-56 cursor-pointer items-center justify-center overflow-hidden rounded-full gradient-button text-white shadow-lg shadow-primary/20">
+      <span id="sosLabel" class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-widest">SOS</span>
+    </button>
+  </div>
+  <p id="sosHint" class="text-[#6c757d] dark:text-[#a19db9] text-sm font-normal leading-normal pt-4 px-4 text-center">Press and hold for 3 seconds to activate</p>
+</div>
+
+<div class="p-4 pt-0 @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl bg-white dark:bg-[#1d1c27] shadow-[0_4px_12px_rgba(0,0,0,0.05)] dark:shadow-[0_0_4px_rgba(0,0,0,0.1)]">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-t-xl" data-alt="Abstract blurred map view of a city grid" data-location="City Center" style='background-image: url("https://placeholder.pics/svg/300"); filter: blur(2px); opacity: 0.8;'></div>
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-1 py-4 px-4">
+<div class="flex items-center justify-between">
+<p class="text-zinc-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Live Location</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-green-500 text-base">satellite_alt</span>
+<span class="text-green-500 text-sm font-medium">ON</span>
+</div>
+</div>
+<div class="flex items-end gap-3 justify-between pt-2">
+<div class="flex flex-col gap-1">
+<p class="text-[#6c757d] dark:text-[#a19db9] text-base font-normal leading-normal">Sharing is currently active with your emergency contacts.</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-primary/20 text-primary text-sm font-medium leading-normal">
+<span class="truncate">Share Manually</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="px-4">
+<h3 class="text-zinc-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] pb-2 pt-4">My Emergency Contacts</h3>
+<div class="flex flex-col gap-3">
+
+<div class="flex items-center justify-between rounded-xl bg-white dark:bg-[#1d1c27] p-4 shadow-[0_4px_12px_rgba(0,0,0,0.05)] dark:shadow-[0_0_4px_rgba(0,0,0,0.1)]">
+<div class="flex items-center gap-4">
+<img class="h-12 w-12 rounded-full object-cover" data-alt="Profile picture of Jane Doe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcT0jwO5Z8H4IrRC4kbH1zUkQaRnpUeVhu1AMgxo2zQzaL_erJ9m-cDPZfWQnDmfZ43wqV1AQsFQm5cdsDIGyzy6lyxteNb1rGTk1SXJpjxL_tes47zxUCWvVQDbTw6RY5zO_52YGQUXF32g9ruYh1WiH3ANK-dAh97zB2Z91T0-ThUCt2QpWTNJjC-5JFqESoR51kxQ_5oONXWRzes64NG7iN2it31raTUeOGekur8PLGjK7wN04FxWsjNPV5m5qIgcrEWwyXU9kT"/>
+<div>
+<p class="text-zinc-900 dark:text-white font-semibold">Jane Doe</p>
+<p class="text-[#6c757d] dark:text-[#a19db9] text-sm">Mother</p>
+</div>
+</div>
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined">call</span>
+</button>
+</div>
+
+<div class="flex items-center justify-between rounded-xl bg-white dark:bg-[#1d1c27] p-4 shadow-[0_4px_12px_rgba(0,0,0,0.05)] dark:shadow-[0_0_4px_rgba(0,0,0,0.1)]">
+<div class="flex items-center gap-4">
+<img class="h-12 w-12 rounded-full object-cover" data-alt="Profile picture of John Smith" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaQt0L2f_eZ67AJW0EgcgKPHUMBLzpWKunYHsoq9cLj-XH_IhKbMdX9VcTP5_c1MIjHlUL-tky2u1EawVwNQWN73CstBQhwjSRKUVBcdQFrwUUWgrD8sETwZ7lyDK_ZQjKlxO0iOIOLGYAQY84LThVKI1IGJKyDDQrN9Fpw2Bxu_Wemg-MKz9JfVQl_7crIKXFPWqNBZBLjnywedOpXfTZE0a1MFQxepisHyTAvc31GyumbLNBMXWmQbRgDkRAq64kcCV3tnn1Ktm0"/>
+<div>
+<p class="text-zinc-900 dark:text-white font-semibold">John Smith</p>
+<p class="text-[#6c757d] dark:text-[#a19db9] text-sm">Spouse</p>
+</div>
+</div>
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined">call</span>
+</button>
+</div>
+
+<div class="flex items-center justify-between rounded-xl bg-white dark:bg-[#1d1c27] p-4 shadow-[0_4px_12px_rgba(0,0,0,0.05)] dark:shadow-[0_0_4px_rgba(0,0,0,0.1)]">
+<div class="flex items-center gap-4">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/20">
+<span class="text-primary text-xl font-bold">ED</span>
+</div>
+<div>
+<p class="text-zinc-900 dark:text-white font-semibold">Dr. Emily Davis</p>
+<p class="text-[#6c757d] dark:text-[#a19db9] text-sm">Doctor</p>
+</div>
+</div>
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined">call</span>
+</button>
+</div>
+</div>
+</div>
+<div class="h-5 bg-background-light dark:bg-background-dark"></div>
+</div>
+
+<div id="sosModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" aria-hidden="true">
+  <div id="sosModalOverlay" class="absolute inset-0 bg-black/50" tabindex="-1"></div>
+  <div role="dialog" aria-modal="true" aria-labelledby="sosModalTitle" class="relative z-10 w-full max-w-lg rounded-xl bg-white dark:bg-[#141218] p-4 shadow-lg">
+    <h2 id="sosModalTitle" class="text-lg font-bold text-zinc-900 dark:text-white">Confirm Emergency</h2>
+    <p id="sosModalMessage" class="text-sm text-[#6c757d] dark:text-[#a19db9] mt-2">We'll share your live location with your emergency contacts.</p>
+    <div id="sosLocation" class="text-sm text-zinc-900 dark:text-white mt-3 break-words"></div>
+    <div class="mt-4 flex gap-3 justify-end">
+      <button id="cancelSos" class="px-4 py-2 rounded-lg bg-white/70 dark:bg-[#26242e] border">Cancel</button>
+      <button id="confirmSos" class="px-4 py-2 rounded-lg gradient-button text-white">Send SOS</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+  const sosBtn = document.getElementById('sosButton');
+  const sosModal = document.getElementById('sosModal');
+  const sosLocation = document.getElementById('sosLocation');
+  const confirmSos = document.getElementById('confirmSos');
+  const cancelSos = document.getElementById('cancelSos');
+  const sosHint = document.getElementById('sosHint');
+
+  let pressTimer = null;
+  let currentCoords = null;
+
+  function showModal(message){
+    sosLocation.textContent = message;
+    sosModal.classList.remove('hidden');
+    sosModal.setAttribute('aria-hidden','false');
+  }
+  function hideModal(){
+    sosModal.classList.add('hidden');
+    sosModal.setAttribute('aria-hidden','true');
+  }
+
+  function getLocation(){
+    return new Promise((resolve)=>{
+      if (!navigator.geolocation){
+        resolve({error: 'Geolocation not supported.'});
+        return;
+      }
+      navigator.geolocation.getCurrentPosition((pos)=>{
+        resolve({lat: pos.coords.latitude, lon: pos.coords.longitude});
+      }, (err)=>{
+        resolve({error: err.message});
+      }, {enableHighAccuracy:true, timeout:8000});
+    });
+  }
+
+  async function prepareAndShow(){
+    sosHint.textContent = 'Getting location...';
+    const loc = await getLocation();
+    if (loc.error){
+      currentCoords = null;
+      showModal('Could not determine precise location. ' + loc.error);
+    } else {
+      currentCoords = loc;
+      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${loc.lat},${loc.lon}`;
+      showModal('Detected location: ' + loc.lat.toFixed(5) + ', ' + loc.lon.toFixed(5) + '\n' + mapUrl);
+    }
+    sosHint.textContent = 'Press and hold for 3 seconds to activate';
+  }
+
+  function triggerSOS(){
+
+    sosBtn.classList.add('gradient-button-active');
+    setTimeout(()=> sosBtn.classList.remove('gradient-button-active'), 1200);
+
+    const emergencyNumber = '+112';
+    if (currentCoords){
+      const body = `I need help. My location: https://www.google.com/maps/search/?api=1&query=${currentCoords.lat},${currentCoords.lon}`;
+
+      const smsLink = `sms:${emergencyNumber}?body=${encodeURIComponent(body)}`;
+      window.location.href = smsLink;
+      try { navigator.clipboard.writeText(body); } catch(e){}
+    } else {
+      const fallback = 'I need help. Unable to get precise location.';
+      try { navigator.clipboard.writeText(fallback); } catch(e){}
+      alert('SOS sent (simulated). Message copied to clipboard.');
+    }
+    hideModal();
+  }
+
+  function startPress(e){
+    if (pressTimer !== null) return;
+    pressTimer = setTimeout(async ()=>{
+    
+      await prepareAndShow();
+      pressTimer = null;
+    }, 3000);
+  }
+  function cancelPress(e){
+    if (pressTimer !== null){
+      clearTimeout(pressTimer);
+      pressTimer = null;
+    }
+  }
+
+  sosBtn.addEventListener('mousedown', startPress);
+  sosBtn.addEventListener('touchstart', startPress);
+  sosBtn.addEventListener('mouseup', cancelPress);
+  sosBtn.addEventListener('mouseleave', cancelPress);
+  sosBtn.addEventListener('touchend', cancelPress);
+
+  confirmSos.addEventListener('click', triggerSOS);
+  cancelSos.addEventListener('click', hideModal);
+
+  document.getElementById('sosModalOverlay').addEventListener('click', hideModal);
+
+
+  sosBtn.addEventListener('keydown', (e)=>{
+    if (e.key === 'Enter' || e.key === ' '){
+      startPress();
+    }
+  });
+  sosBtn.addEventListener('keyup', (e)=>{ if (e.key === 'Enter' || e.key === ' ') cancelPress(); });
+</script>
+<script src="assets/main.js"></script>
+</body></html>

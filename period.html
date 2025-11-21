@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HealHub - Cycle Tracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#3713ec",
+              "background-light": "#f6f6f8",
+              "background-dark": "#131022",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  <link rel="stylesheet" href="assets/responsive.css">
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative mx-auto flex h-auto min-h-screen w-full max-w-md flex-col overflow-x-hidden">
+
+<div class="flex items-center p-4 pb-2">
+<div class="flex size-12 shrink-0 items-center justify-start">
+<span class="material-symbols-outlined text-white">person</span>
+</div>
+<h1 class="flex-1 text-center text-lg font-bold leading-tight tracking-[-0.015em] text-white">My Cycle</h1>
+<div class="flex w-12 items-center justify-end">
+<button class="flex h-12 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl bg-transparent p-0 text-base font-bold leading-normal tracking-[0.015em] text-white">
+<span class="material-symbols-outlined text-white">settings</span>
+</button>
+</div>
+</div>
+
+<div class="p-4">
+<div class="flex flex-1 flex-col gap-0.5 rounded-xl bg-[#1d1c27] p-4">
+<div class="flex items-center justify-between p-1">
+<button>
+<span class="material-symbols-outlined flex size-10 items-center justify-center text-white">chevron_left</span>
+</button>
+<p class="flex-1 text-center text-base font-bold leading-tight text-white">October 2024</p>
+<button>
+<span class="material-symbols-outlined flex size-10 items-center justify-center text-white">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-7">
+<p class="flex h-12 w-full items-center justify-center pb-0.5 text-[13px] font-bold leading-normal tracking-[0.015em] text-[#a19db9]">S</p>
+<p class="flex h-12 w-full items-center justify-center pb-0.5 text-[13px] font-bold leading-normal tracking-[0.015em] text-[#a19db9]">M</p>
+<p class="flex h-12 w-full items-center justify-center pb-0.5 text-[13px] font-bold leading-normal tracking-[0.015em] text-[#a19db9]">T</p>
+<p class="flex h-12 w-full items-center justify-center pb-0.5 text-[13px] font-bold leading-normal tracking-[0.015em] text-[#a19db9]">W</p>
+<p class="flex h-12 w-full items-center justify-center pb-0.5 text-[13px] font-bold leading-normal tracking-[0.015em] text-[#a19db9]">T</p>
+<p class="flex h-12 w-full items-center justify-center pb-0.5 text-[13px] font-bold leading-normal tracking-[0.015em] text-[#a19db9]">F</p>
+<p class="flex h-12 w-full items-center justify-center pb-0.5 text-[13px] font-bold leading-normal tracking-[0.015em] text-[#a19db9]">S</p>
+<button class="col-start-3 h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">1</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">2</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">3</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">4</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">5</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">6</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">7</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">8</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="relative flex size-full items-center justify-center rounded-full"><div class="absolute inset-1 rounded-full border-2 border-primary"></div>9</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">10</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">11</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">12</div></button>
+<button class="h-12 w-full rounded-l-full bg-primary/20 text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">13</div></button>
+<button class="h-12 w-full bg-primary/20 text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">14</div></button>
+<button class="h-12 w-full bg-primary/20 text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">15</div></button>
+<button class="h-12 w-full bg-primary/20 text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">16</div></button>
+<button class="h-12 w-full bg-primary/20 text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">17</div></button>
+<button class="h-12 w-full rounded-r-full bg-primary/20 text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">18</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">19</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">20</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">21</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">22</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">23</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">24</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">25</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">26</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">27</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">28</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">29</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">30</div></button>
+<button class="h-12 w-full text-sm font-medium leading-normal text-white"><div class="flex size-full items-center justify-center rounded-full">31</div></button>
+</div>
+</div>
+</div>
+<div class="px-4">
+<div class="flex items-stretch justify-between gap-4 rounded-xl bg-[#1d1c27] p-4 shadow-[0_0_4px_rgba(0,0,0,0.1)]">
+<div class="flex flex-col gap-1">
+<p class="text-sm font-normal leading-normal text-[#a19db9]">CYCLE SUMMARY</p>
+<p class="text-base font-bold leading-tight text-white">Predicted period in 4 days</p>
+<p class="text-sm font-normal leading-normal text-[#a19db9]">You are currently on Day 24 of your cycle. Your fertile window has ended.</p>
+</div>
+</div>
+</div>
+
+<h3 class="px-4 pb-2 pt-6 text-lg font-bold leading-tight tracking-[-0.015em] text-white">How are you feeling today?</h3>
+<div class="flex gap-3 overflow-x-auto px-4 pb-2 [&amp;::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-[#2b2839] pl-3 pr-4">
+<span class="material-symbols-outlined text-white" style="font-size: 20px;">sentiment_stressed</span>
+<p class="text-sm font-medium leading-normal text-white">Cramps</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-[#2b2839] pl-3 pr-4">
+<span class="material-symbols-outlined text-white" style="font-size: 20px;">mood</span>
+<p class="text-sm font-medium leading-normal text-white">Mood</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-[#2b2839] pl-3 pr-4">
+<span class="material-symbols-outlined text-white" style="font-size: 20px;">water_drop</span>
+<p class="text-sm font-medium leading-normal text-white">Flow</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-[#2b2839] pl-3 pr-4">
+<span class="material-symbols-outlined text-white" style="font-size: 20px;">local_fire_department</span>
+<p class="text-sm font-medium leading-normal text-white">Acne</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-[#2b2839] pl-3 pr-4">
+<span class="material-symbols-outlined text-white" style="font-size: 20px;">directions_run</span>
+<p class="text-sm font-medium leading-normal text-white">Activity</p>
+</div>
+</div>
+
+<div class="px-4 pt-4">
+<div class="flex items-start justify-between gap-4 rounded-xl bg-gradient-to-br from-[#6a11cb] to-[#2575fc] p-4 shadow-[0_0_4px_rgba(0,0,0,0.1)]">
+<div class="flex flex-col gap-1">
+<p class="text-sm font-bold uppercase leading-normal text-white/70">Your Daily Insight</p>
+<p class="text-base font-medium leading-tight text-white">Your energy levels may be higher this week. Great time for a workout!</p>
+<a class="mt-2 text-sm font-bold text-white" href="#">Learn More →</a>
+</div>
+<span class="material-symbols-outlined text-4xl text-white/50">auto_awesome</span>
+</div>
+</div>
+<div class="flex-grow"></div>
+
+<div class="sticky bottom-0 w-full p-4 pt-6">
+<button class="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-[#FF6B6B] text-lg font-bold text-white shadow-lg">
+<span class="material-symbols-outlined">add</span>
+                Log Today
+            </button>
+</div>
+</div>
+<script src="assets/main.js"></script>
+</body></html>
